@@ -15,6 +15,7 @@ internal static class Program
     // 启动模式：文件名含 Setup 或带 --setup 时打开安装向导；--uninstall 打开卸载向导（加 --quiet 静默卸载）
     public enum RunMode { App, Setup, Uninstall }
     public static RunMode Mode = RunMode.App;
+    public static bool Demo;
 
     [STAThread]
     public static void Main(string[] args)
@@ -31,6 +32,8 @@ internal static class Program
             if (args[i] == "--demo-progress") DemoProgress = args[i + 1];
             if (args[i] == "--pages") SnapshotPages = args[i + 1].Split(',', StringSplitOptions.RemoveEmptyEntries);
         }
+        // 演示模式：截图时自动开启，隐藏头像、昵称、用户 ID 和本机用户名路径
+        Demo = args.Contains("--demo") || SnapshotPrefix != null;
         // 自查用：--callback-preview <目录>，导出登录回调页 HTML 后退出
         int cp = Array.IndexOf(args, "--callback-preview");
         if (cp >= 0 && cp < args.Length - 1)

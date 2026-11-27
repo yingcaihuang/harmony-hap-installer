@@ -235,7 +235,7 @@ public partial class MainWindow
     {
         bool on = HuaweiHttp.LoggedIn;
         bool expired = !on && HuaweiHttp.Expired;
-        string nick = HuaweiHttp.NickName.Length > 0 ? HuaweiHttp.NickName : "华为用户";
+        string nick = Program.Demo ? "演示用户" : HuaweiHttp.NickName.Length > 0 ? HuaweiHttp.NickName : "华为用户";
         if (accPill != null)
         {
             if (expired) W.SetPill(accPill, "登录已失效", Palette.Bad, Brush.Parse("#FEECEC"));
@@ -244,7 +244,7 @@ public partial class MainWindow
             accHint.Text = on ? "华为账号已登录，可以直接签名并安装"
                 : expired ? "登录令牌已过期，自动刷新也失败了，请重新登录华为账号"
                 : "登录后自动管理调试证书、设备和 Profile";
-            accUser.Text = on ? HuaweiHttp.UserId : "—";
+            accUser.Text = !on ? "—" : Program.Demo ? "1234••••••••5678" : HuaweiHttp.UserId;
             logoutBtn.IsVisible = on;
             if (on)
             {
@@ -272,6 +272,7 @@ public partial class MainWindow
     void RefreshAvatars(bool on, string name)
     {
         int gen = ++avatarGen;
+        if (Program.Demo) { accAvatar?.Set(null, name, on); sideAvatar?.Set(null, name, on); return; } // 演示模式不显示真实头像
         string cached = on && File.Exists(HuaweiHttp.AvatarCachePath) ? HuaweiHttp.AvatarCachePath : null;
         accAvatar?.Set(cached, name, on);
         sideAvatar?.Set(cached, name, on);

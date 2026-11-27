@@ -69,7 +69,7 @@ public partial class MainWindow : Window
         // 启动时在后台确认一次登录令牌是否还有效（失效会先自动刷新，刷新失败再提示重新登录）
         if (HuaweiHttp.LoggedIn && Program.SnapshotPrefix == null)
             Task.Run(() => { HuaweiCloud.CheckSession(); Dispatcher.UIThread.Post(RefreshAccount); });
-        if (s.LastHap.Length > 0 && File.Exists(s.LastHap)) LoadHap(s.LastHap);
+        if (!Program.Demo && s.LastHap.Length > 0 && File.Exists(s.LastHap)) LoadHap(s.LastHap);
         // 启动时静默检测一次设备
         Task.Run(() => UpdateDevice(Hdc.FirstTarget(s, out _)));
     }
@@ -173,6 +173,7 @@ public partial class MainWindow : Window
     void Log(string msg)
     {
         if (string.IsNullOrWhiteSpace(msg)) return;
+        if (Program.Demo) msg = Anonymize(msg);
         if (!Dispatcher.UIThread.CheckAccess()) { Dispatcher.UIThread.Post(() => Log(msg)); return; }
         string text = (logBox.Text ?? "") + DateTime.Now.ToString("HH:mm:ss") + "  " + msg.TrimEnd() + "\n";
         // 限制日志长度，避免长时间使用后越来越卡
@@ -185,6 +186,10 @@ public partial class MainWindow : Window
         logBox.CaretIndex = logBox.Text.Length;
         OnLogged(msg.TrimEnd());
     }
+
+    // 演示模式：把本机家目录显示成 ~
+    static readonly string HomeDir = Environment.GetFolderPath(Environment.SpecialFolder.UserProfile);
+    static string Anonymize(string m) => string.IsNullOrEmpty(HomeDir) ? m : m.Replace(HomeDir, "~");
 
     // 耗时操作放到后台线程，期间禁用操作按钮
     // after 在按钮恢复可用后、在界面线程上执行（用于接着启动下一个操作）
