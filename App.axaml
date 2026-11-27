@@ -1,0 +1,221 @@
+<Application xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="HapInstallerMac.App"
+             RequestedThemeVariant="Light">
+  <Application.Resources>
+    <SolidColorBrush x:Key="ToggleSwitchFillOn" Color="#22C55E" />
+    <SolidColorBrush x:Key="ToggleSwitchFillOnPointerOver" Color="#16A34A" />
+    <SolidColorBrush x:Key="ToggleSwitchFillOnPressed" Color="#15803D" />
+    <SolidColorBrush x:Key="ToggleSwitchStrokeOn" Color="#22C55E" />
+  </Application.Resources>
+
+  <Application.Styles>
+    <FluentTheme />
+
+    <!-- 文字 -->
+    <Style Selector="TextBlock.h1">
+      <Setter Property="FontSize" Value="24" />
+      <Setter Property="FontWeight" Value="SemiBold" />
+      <Setter Property="Foreground" Value="#111827" />
+    </Style>
+    <Style Selector="TextBlock.h2">
+      <Setter Property="FontSize" Value="15" />
+      <Setter Property="FontWeight" Value="SemiBold" />
+      <Setter Property="Foreground" Value="#111827" />
+    </Style>
+    <Style Selector="TextBlock.sub">
+      <Setter Property="FontSize" Value="13" />
+      <Setter Property="Foreground" Value="#6B7280" />
+    </Style>
+    <Style Selector="TextBlock.section">
+      <Setter Property="FontSize" Value="12" />
+      <Setter Property="Foreground" Value="#9CA3AF" />
+    </Style>
+    <Style Selector="TextBlock.label">
+      <Setter Property="FontSize" Value="13" />
+      <Setter Property="Foreground" Value="#6B7280" />
+      <Setter Property="VerticalAlignment" Value="Center" />
+    </Style>
+    <Style Selector="TextBlock.value">
+      <Setter Property="FontSize" Value="13" />
+      <Setter Property="Foreground" Value="#111827" />
+      <Setter Property="VerticalAlignment" Value="Center" />
+      <Setter Property="TextTrimming" Value="CharacterEllipsis" />
+    </Style>
+
+    <!-- 面板与卡片 -->
+    <!-- 玻璃质感：半透明白底 + 顶部亮边 + 柔和阴影 -->
+    <Style Selector="Border.panel">
+      <Setter Property="Background" Value="#66FFFFFF" />
+      <!-- 顶部亮边用渐变边框实现，不用 inset 阴影（inset 阴影会导致后续内容渲染错位） -->
+      <Setter Property="BorderBrush">
+        <LinearGradientBrush StartPoint="0%,0%" EndPoint="0%,100%">
+          <GradientStop Color="#F2FFFFFF" Offset="0" />
+          <GradientStop Color="#99FFFFFF" Offset="1" />
+        </LinearGradientBrush>
+      </Setter>
+      <Setter Property="BorderThickness" Value="1" />
+      <Setter Property="CornerRadius" Value="20" />
+      <Setter Property="BoxShadow" Value="0 10 36 0 #161E3A8A" />
+    </Style>
+    <Style Selector="Border.card">
+      <Setter Property="BoxShadow" Value="0 4 18 0 #100F172A" />
+      <Setter Property="Background" Value="#B8FFFFFF" />
+      <Setter Property="BorderBrush">
+        <LinearGradientBrush StartPoint="0%,0%" EndPoint="0%,100%">
+          <GradientStop Color="#FFFFFFFF" Offset="0" />
+          <GradientStop Color="#B3E7E9EE" Offset="1" />
+        </LinearGradientBrush>
+      </Setter>
+      <Setter Property="BorderThickness" Value="1" />
+      <Setter Property="CornerRadius" Value="16" />
+      <Setter Property="Padding" Value="20" />
+    </Style>
+    <Style Selector="Border.iconTile">
+      <Setter Property="Background" Value="#F4F6FB" />
+      <Setter Property="BorderBrush" Value="#EDEFF5" />
+      <Setter Property="BorderThickness" Value="1" />
+      <Setter Property="CornerRadius" Value="14" />
+    </Style>
+    <Style Selector="Border.pill">
+      <Setter Property="CornerRadius" Value="999" />
+      <Setter Property="Padding" Value="10,3" />
+    </Style>
+
+    <!-- 按钮：默认浅灰 -->
+    <Style Selector="Button">
+      <Setter Property="CornerRadius" Value="10" />
+      <Setter Property="Padding" Value="14,8" />
+      <Setter Property="FontWeight" Value="Medium" />
+      <Setter Property="Background" Value="#F1F3F6" />
+      <Setter Property="Foreground" Value="#1F2937" />
+      <Setter Property="BorderThickness" Value="0" />
+      <Setter Property="VerticalContentAlignment" Value="Center" />
+    </Style>
+    <Style Selector="Button:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="#E6E9EE" />
+      <Setter Property="Foreground" Value="#111827" />
+    </Style>
+    <Style Selector="Button:pressed /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="#DCE0E6" />
+      <Setter Property="Foreground" Value="#111827" />
+    </Style>
+
+    <!-- 主按钮：蓝 -->
+    <Style Selector="Button.primary">
+      <Setter Property="Background" Value="#3B82F6" />
+      <Setter Property="Foreground" Value="#FFFFFF" />
+    </Style>
+    <Style Selector="Button.primary:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="#2F74E8" />
+      <Setter Property="Foreground" Value="#FFFFFF" />
+    </Style>
+    <Style Selector="Button.primary:pressed /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="#2563EB" />
+      <Setter Property="Foreground" Value="#FFFFFF" />
+    </Style>
+    <Style Selector="Button.primary:disabled /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="#B7CFF8" />
+      <Setter Property="Foreground" Value="#FFFFFF" />
+    </Style>
+
+    <!-- 描边按钮 -->
+    <Style Selector="Button.outline">
+      <Setter Property="Background" Value="#FFFFFF" />
+      <Setter Property="BorderBrush" Value="#D9DDE3" />
+      <Setter Property="BorderThickness" Value="1" />
+    </Style>
+    <Style Selector="Button.outline:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="#F7F8FA" />
+      <Setter Property="BorderBrush" Value="#C9CED6" />
+    </Style>
+
+    <!-- 危险按钮：浅红 -->
+    <Style Selector="Button.danger">
+      <Setter Property="Background" Value="#FDECEC" />
+      <Setter Property="Foreground" Value="#DC2626" />
+    </Style>
+    <Style Selector="Button.danger:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="#FBDADA" />
+      <Setter Property="Foreground" Value="#B91C1C" />
+    </Style>
+
+    <!-- 小图标按钮（眼睛 / 复制） -->
+    <Style Selector="Button.iconBtn">
+      <Setter Property="Background" Value="Transparent" />
+      <Setter Property="Padding" Value="5" />
+      <Setter Property="CornerRadius" Value="8" />
+      <Setter Property="MinHeight" Value="0" />
+      <Setter Property="VerticalAlignment" Value="Center" />
+    </Style>
+    <Style Selector="Button.iconBtn:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="#EEF1F5" />
+    </Style>
+    <Style Selector="Button.iconBtn:pressed /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="#E3E7ED" />
+    </Style>
+
+    <!-- 侧栏导航 -->
+    <Style Selector="Button.nav">
+      <Setter Property="Background" Value="Transparent" />
+      <Setter Property="Foreground" Value="#374151" />
+      <Setter Property="BorderBrush" Value="Transparent" />
+      <Setter Property="BorderThickness" Value="1" />
+      <Setter Property="CornerRadius" Value="12" />
+      <Setter Property="Padding" Value="12,10" />
+      <Setter Property="FontSize" Value="14" />
+      <Setter Property="FontWeight" Value="Normal" />
+      <Setter Property="HorizontalAlignment" Value="Stretch" />
+      <Setter Property="HorizontalContentAlignment" Value="Left" />
+    </Style>
+    <Style Selector="Button.nav:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="#F3F4F6" />
+      <Setter Property="BorderBrush" Value="Transparent" />
+      <Setter Property="Foreground" Value="#111827" />
+    </Style>
+    <Style Selector="Button.nav.active">
+      <Setter Property="Background" Value="#EEF3FF" />
+      <Setter Property="BorderBrush" Value="#C9D8FF" />
+      <Setter Property="Foreground" Value="#3B5BDB" />
+      <Setter Property="FontWeight" Value="SemiBold" />
+    </Style>
+    <Style Selector="Button.nav.active:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="#E6EDFF" />
+      <Setter Property="BorderBrush" Value="#C9D8FF" />
+      <Setter Property="Foreground" Value="#3B5BDB" />
+    </Style>
+
+    <!-- 输入框：浅灰填充，聚焦时蓝边 -->
+    <Style Selector="TextBox">
+      <Setter Property="Background" Value="#F5F6F8" />
+      <Setter Property="Foreground" Value="#111827" />
+      <Setter Property="BorderBrush" Value="Transparent" />
+      <Setter Property="BorderThickness" Value="1" />
+      <Setter Property="CornerRadius" Value="10" />
+      <Setter Property="Padding" Value="12,8" />
+      <Setter Property="MinHeight" Value="38" />
+      <Setter Property="VerticalContentAlignment" Value="Center" />
+    </Style>
+    <Style Selector="TextBox:pointerover /template/ Border#PART_BorderElement">
+      <Setter Property="Background" Value="#EFF1F4" />
+      <Setter Property="BorderBrush" Value="Transparent" />
+    </Style>
+    <Style Selector="TextBox:focus /template/ Border#PART_BorderElement">
+      <Setter Property="Background" Value="#FFFFFF" />
+      <Setter Property="BorderBrush" Value="#3B82F6" />
+      <Setter Property="BorderThickness" Value="1" />
+    </Style>
+    <Style Selector="TextBox.log">
+      <Setter Property="FontFamily" Value="Menlo, Consolas, DejaVu Sans Mono, Liberation Mono, monospace" />
+      <Setter Property="FontSize" Value="12" />
+      <Setter Property="Background" Value="#F8F9FB" />
+      <Setter Property="Foreground" Value="#374151" />
+      <Setter Property="Padding" Value="14,12" />
+      <Setter Property="VerticalContentAlignment" Value="Top" />
+    </Style>
+    <Style Selector="TextBox.log:focus /template/ Border#PART_BorderElement">
+      <Setter Property="Background" Value="#F8F9FB" />
+      <Setter Property="BorderBrush" Value="#E5E7EB" />
+    </Style>
+  </Application.Styles>
+</Application>
